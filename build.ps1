@@ -33,7 +33,7 @@ function Add-Version([string] $Archive, [string] $Version, [string] $Digest) {
     }
     $item.url = "$repoUrl/releases/download/v$Version/$id-$Version.zip"
     $item.zipSHA256 = $sha
-    if (!$item.documentationUrl) { $item.documentationUrl = "$repoUrl/tree/v$Version#readme" }
+    if (!$item.documentationUrl) { $item.documentationUrl = "$repoUrl#readme" }
     if (!$item.changelogUrl) { $item.changelogUrl = "$repoUrl/releases/tag/v$Version" }
     $versions[$Version] = $item
 }
