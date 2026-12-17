@@ -314,9 +314,10 @@ function toolRow({versions}) {
   if (zip.origin !== 'https://github.com' || !zip.pathname.startsWith('/natuki53/')) throw Error()
   const repo = zip.href.split('/releases/')[0]
   const row = template.content.cloneNode(true)
-  const site = pkg.name === 'com.natuki.natuavatarchecker'
-    ? 'https://natuki53.github.io/natuAvatarChecker/'
-    : null
+  const site = {
+    'com.natuki.natuavatarchecker': 'https://natuki53.github.io/natuAvatarChecker/',
+    'com.natuki.natupresence': 'https://natuki53.github.io/natuPresence/'
+  }[pkg.name]
   const name = row.querySelector('.name')
   name.textContent = pkg.displayName
   if (site) {
