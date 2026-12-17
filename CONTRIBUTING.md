@@ -1,5 +1,17 @@
 # natuki53 · VPM の管理
 
+## 配布ページを編集する
+
+Node.js と PowerShell 7.4 以降を使います。リポジトリのルートで次のコマンドを実行します。
+
+```sh
+node dev.mjs
+```
+
+[ローカルプレビュー](http://127.0.0.1:5173/vpm/) を開き、[index.html](index.html) を編集します。保存するとページが自動更新されます。終了は Ctrl+C です。
+
+ツール一覧の `dist/index.json` がない場合は、起動時に GitHub Releases から生成します。一覧を更新するときは別のターミナルで `pwsh -File ./build.ps1` を実行します。`dist/` はビルドで上書きされます。プレビューでも VCC / ALCOM の登録先とコピーされる URL は本番用です。
+
 ## ツールを追加する
 
 1. natuki53 の公開リポジトリに、`v1.2.3` のような正式版の GitHub Release を用意します。

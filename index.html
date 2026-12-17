@@ -5,118 +5,347 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>natuki53 | VPM リポジトリ</title>
-<meta name="description" content="natuki53 の Unity ツールを VCC と ALCOM に追加できます。">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/185356307?v=4&amp;s=96">
+<meta name="description" content="natuki53 の VRChat 向け Unity ツールを VCC と ALCOM に追加できます。">
+<script>
+  try {
+    const theme = localStorage.getItem('vpm-theme')
+    if (theme === 'light' || theme === 'dark') document.documentElement.style.colorScheme = theme
+  } catch {}
+</script>
 <style>
-:root{--bg:#f5f7fa;--paper:#fff;--ink:#142437;--soft:#50617a;--edge:#d6dfe8;--blue:#1657c2;--tint:#edf3ff;--cta:#1657c2}
-@media(prefers-color-scheme:dark){:root{--bg:#101621;--paper:#192230;--ink:#edf4ff;--soft:#b5c4d9;--edge:#36465a;--blue:#8abfff;--tint:#203654;--cta:#215bcc}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font:16px/1.75 system-ui,"Yu Gothic UI",sans-serif;color:var(--ink)}
-main,header,footer{width:min(780px,90%);margin:auto}
-header,footer,.row,.links,.copy,.brand{display:flex;align-items:center;gap:12px}
-header,footer,.row{justify-content:space-between}
-header{padding:26px 0;border-bottom:1px solid var(--edge)}
-.brand{font-weight:740;letter-spacing:-.03em;font-size:21px}
-svg{width:20px;height:20px;flex:none;vertical-align:middle}
-.logo{width:34px;height:36px;color:var(--blue)}
-a{color:var(--blue);text-underline-offset:4px}
-a:hover{text-decoration-thickness:2px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-.repo{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:5px;text-decoration:none}
-.repo:hover{text-decoration:underline}
-h1{font-size:clamp(26px,5.4vw,40px);line-height:1.35;margin:0 0 12px;letter-spacing:-.035em}
-h2{font-size:21px;margin:42px 0 16px}
-h3{font-size:21px;margin:0;overflow-wrap:anywhere}
-p{margin:0;color:var(--soft)}
-.intro{margin:52px 0 30px}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--cta);color:white;padding:12px 24px;text-decoration:none;border-radius:9px;font-weight:650;margin:24px 0 0}
-.cta:hover{background:#1047a3}
-label{font-size:14px;font-weight:600}
-.copy{border:1px solid var(--edge);border-radius:9px;background:var(--paper);padding:6px 6px 6px 16px;margin:7px 0 12px}
-input{flex:1;min-width:0;font:14px ui-monospace,Consolas,monospace;color:var(--ink);padding:7px 0;border:0;background:none}
-button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border:0;background:var(--tint);color:var(--blue);border-radius:6px;cursor:pointer}
-button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
-.hint,footer{color:var(--soft);font-size:14px}
-article{background:var(--paper);padding:22px 26px;border-radius:12px;border:1px solid var(--edge);margin:0 0 16px}
-article p{font-size:15px;margin:8px 0 18px}
-.version{font:600 13px/1.8 ui-monospace,Consolas,monospace;padding:1px 9px;border-radius:6px;color:var(--blue);background:var(--tint)}
-.links{gap:24px;flex-wrap:wrap;font-size:14px;font-weight:550}
-footer{border-top:1px solid var(--edge);padding:22px 0 35px;margin-top:48px}
-@media(max-width:540px){header{padding:18px 0}.intro{margin-top:34px}.cta{width:100%}.copy{display:grid;grid-template-columns:1fr;padding:10px;gap:6px}input{font-size:clamp(11px,3.15vw,14px);width:100%}article{padding:17px}h3{font-size:18px}footer{font-size:12px}.links{gap:14px}}
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #1b1b1d);
+  --bar: light-dark(#fff, #242526);
+  --ink: light-dark(#1c2024, #f0f1f2);
+  --text: light-dark(#353b40, #d9dbde);
+  --muted: light-dark(#58636d, #adafb6);
+  --line: light-dark(#d9dee3, #414347);
+  --code: light-dark(#f5f6f8, #282a2e);
+  --accent: light-dark(#087764, #58d6b5);
+  --on-accent: light-dark(#fff, #102822);
+}
+* { box-sizing: border-box }
+[hidden], #status:empty { display: none }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.8 system-ui, "Yu Gothic UI", "Hiragino Sans", Meiryo, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+button, input { font: inherit; color: inherit; padding: 0; border: 0; background: none }
+button { cursor: pointer }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+header { background: var(--bar); border-bottom: 1px solid var(--line) }
+nav, footer, .brand, nav a, .primary, #copy, .url { display: flex; align-items: center }
+nav { width: min(960px, 90%); margin: auto; height: 60px; gap: 26px }
+nav a, .brand { gap: 6px; text-decoration: none; color: var(--ink); font-weight: 550; font-size: 15px }
+nav a:hover, #theme:hover, #copy:hover { color: var(--accent) }
+.brand { font-size: 19px; font-weight: 700; gap: 9px; letter-spacing: -.02em }
+.brand img { border-radius: 50% }
+.github { margin-left: auto }
+.github svg { width: 15px; height: 15px }
+#theme { display: grid; place-items: center; padding: 8px; margin-left: -14px }
+@keyframes reveal-theme {
+  from { clip-path: circle(0 at var(--theme-origin)) }
+  to { clip-path: circle(var(--theme-radius) at var(--theme-origin)) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition { pointer-events: none }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: reveal-theme 460ms cubic-bezier(.4, 0, .2, 1) both;
+  }
+  .theme-fade body, .theme-fade body * {
+    transition: color 220ms, background-color 220ms, border-color 220ms;
+  }
+}
+main, footer { width: min(960px, 90%); margin: auto }
+main { padding: 46px 0 0 }
+h1, h2 { margin: 0; color: var(--ink); line-height: 1.35; letter-spacing: -.025em }
+h1 { font-size: 38px }
+h2 { font-size: 26px; margin: 38px 0 16px }
+p { margin: 12px 0 0 }
+.primary {
+  width: fit-content;
+  white-space: nowrap;
+  padding: 9px 19px;
+  gap: 8px;
+  color: var(--on-accent);
+  background: var(--accent);
+  border-radius: 5px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.primary:hover { filter: brightness(1.08) }
+.registration { display: flex; gap: 16px; margin-top: 22px }
+.url {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  padding: 4px 6px 4px 16px;
+  border-radius: 5px;
+  background: var(--code);
+  gap: 8px;
+}
+#url { font: 15px/1.5 ui-monospace, Consolas, monospace; flex: 1; min-width: 0 }
+#copy { padding: 6px 10px; font-size: 14px; gap: 7px; font-weight: 550; white-space: nowrap }
+#copy svg { width: 17px; height: 17px }
+table { border-collapse: collapse; text-align: left; width: 100%; font-size: 15px }
+th, td { border: 1px solid var(--line); padding: 13px 16px; vertical-align: top }
+thead { background: var(--code); color: var(--ink) }
+tbody th { color: var(--ink); font-size: 16px; overflow-wrap: anywhere; font-weight: 650 }
+thead th:first-child { width: 31% }
+.package-id { display: block; font: 13px/1.6 ui-monospace, Consolas, monospace; color: var(--muted); user-select: all; margin-top: 5px }
+.version { margin-left: 10px; white-space: nowrap; font: 14px/1.8 ui-monospace, Consolas, monospace; color: var(--muted) }
+.links { display: flex; gap: 6px 16px; flex-wrap: wrap }
+.links a { white-space: nowrap }
+td:last-child { width: 225px }
+details { margin-top: 28px; font-size: 15px }
+summary { cursor: pointer; color: var(--ink); font-weight: 600; width: fit-content }
+summary:hover { color: var(--accent) }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 10px 0 }
+dt { font-weight: 600 }
+dd { margin: 0 }
+footer { justify-content: space-between; margin-top: 54px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 20px 0 36px }
+footer a { color: inherit }
+@media (max-width: 860px) {
+  main { padding-top: 32px }
+  table, tbody, tr, td, tbody th { display: block }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  td, tbody th { padding: 0; border: 0 }
+  tbody { border-top: 1px solid var(--line) }
+  tbody tr { padding: 16px 0 20px }
+  tbody tr + tr { border-top: 1px solid var(--line) }
+  tbody th { font-size: 18px }
+  .registration { flex-direction: column; gap: 12px }
+  .url { flex: auto }
+  details { margin-top: 0; padding: 18px 0; border-top: 1px solid var(--line) }
+  td:last-child { width: auto }
+  td { margin-top: 8px }
+  footer { margin-top: 20px }
+}
+@media (max-width: 630px) {
+  nav { height: 54px }
+  dl { grid-template-columns: 1fr; gap: 0 }
+  dd + dt { margin-top: 8px }
+  .primary { justify-content: center; width: 100% }
+  h1 { font-size: 30px }
+  h2 { font-size: 22px; margin: 30px 0 12px }
+  body { font-size: 15px }
+  .url { padding: 8px 10px; flex-wrap: wrap; gap: 2px }
+  #url { font-size: clamp(11px, 3.35vw, 14px); flex-basis: 100%; padding-block: 4px }
+  #copy { margin-left: auto; padding: 4px 6px }
+  .links { column-gap: 20px }
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0">
+  <symbol id="sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7.5 7.5 0 0 0 10 10Z"/></symbol>
+  <symbol id="clipboard" viewBox="0 0 24 24">
+    <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
 <header>
-<div class="brand">
-<svg class="logo" viewBox="0 0 36 38" fill="none" aria-hidden="true">
-<path d="M18 1 34 10 18 19 2 10Z" fill="currentColor"/>
-<path d="M2 15 16 23V37L2 29Z" fill="currentColor" opacity=".66"/>
-<path d="M20 23 34 15V29L20 37Z" fill="currentColor" opacity=".9"/>
-</svg>natuki53
-</div>
-<a class="repo" href="https://github.com/natuki53/vpm">GitHub <span aria-hidden="true">↗</span></a>
+  <nav aria-label="サイトメニュー">
+    <div class="brand">
+      <img src="https://avatars.githubusercontent.com/u/185356307?v=4&amp;s=96" width="32" height="32" alt="" referrerpolicy="no-referrer">
+      natuki53
+    </div>
+    <a class="github" href="https://github.com/natuki53/vpm">GitHub
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14M10 5H4v15h15v-6"/></svg>
+    </a>
+    <button id="theme" type="button" aria-label="テーマを切り替える">
+      <svg aria-hidden="true"><use href="#moon"/></svg>
+    </button>
+  </nav>
 </header>
 <main>
-<section class="intro">
-<h1>VPM リポジトリ</h1>
-<p>natuki53 の Unity ツールをまとめて管理できます。登録は一度だけ。使いたいツールはプロジェクトごとに選べます。</p>
-<a class="cta" href="vcc://vpm/addRepo?url=https%3A%2F%2Fnatuki53.github.io%2Fvpm%2Findex.json">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-VCC / ALCOM に追加</a>
-</section>
-<label for="url">手動登録用 URL</label>
-<div class="copy"><input id="url" readonly value="https://natuki53.github.io/vpm/index.json"><button id="copy" type="button" aria-live="polite">コピー</button></div>
-<p class="hint">ボタンで開けない場合は、VCC の「Settings → Packages → Add Repository」または ALCOM の「パッケージ＆テンプレート → VPMリポジトリを追加」に URL を貼り付けてください。</p>
-<h2>配布中のツール</h2>
-<div id="packages" aria-live="polite"><p>一覧を読み込んでいます…</p></div>
-<noscript><a href="index.json">パッケージ一覧を開く</a></noscript>
+  <h1>VPM リポジトリ</h1>
+  <p>VRChat 向けの Unity ツールを配布しています。リポジトリを追加すると、プロジェクトごとに使うパッケージを選べます。</p>
+  <div class="registration">
+    <a class="primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Fnatuki53.github.io%2Fvpm%2Findex.json">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      VCC / ALCOM に追加
+    </a>
+    <div class="url">
+      <input id="url" aria-label="リポジトリ URL" readonly value="https://natuki53.github.io/vpm/index.json">
+      <button id="copy" type="button" aria-live="polite">
+        <svg aria-hidden="true"><use href="#clipboard"/></svg>
+        <span>コピー</span>
+      </button>
+    </div>
+  </div>
+
+  <section aria-labelledby="tools">
+    <h2 id="tools">パッケージ一覧</h2>
+    <p id="status" role="status"></p>
+    <noscript><a href="index.json">パッケージ一覧を開く</a></noscript>
+    <table hidden aria-labelledby="tools">
+      <thead>
+        <tr><th scope="col">パッケージ名</th><th scope="col">説明</th><th scope="col">リンク</th></tr>
+      </thead>
+      <tbody id="packages"></tbody>
+    </table>
+    <template id="tool">
+      <tr>
+        <th scope="row"><span class="name"></span><span class="version"></span><code class="package-id"></code></th>
+        <td class="description"></td>
+        <td>
+          <div class="links">
+            <a class="guide">使い方</a>
+            <a class="releases">リリースノート</a>
+            <a class="download">ZIP を取得</a>
+          </div>
+        </td>
+      </tr>
+    </template>
+  </section>
+
+  <details>
+    <summary>リポジトリを手動で追加する方法</summary>
+    <p>上の URL をコピーして、お使いのアプリの以下の画面に貼り付けてください。</p>
+    <dl>
+      <dt>VCC</dt><dd>Settings → Packages → Add Repository</dd>
+      <dt>ALCOM</dt><dd>パッケージ＆テンプレート → VPMリポジトリを追加</dd>
+    </dl>
+  </details>
 </main>
-<footer><span>natuki53 · VPM</span><a href="index.json">index.json</a></footer>
+<footer>
+  <span>© natuki53</span>
+  <a href="index.json">index.json</a>
+</footer>
 <script>
-const url=document.querySelector('#url'),button=document.querySelector('#copy')
-url.addEventListener('click',()=>url.select())
+const theme = document.querySelector('#theme')
+const systemDark = matchMedia('(prefers-color-scheme: dark)')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const root = document.documentElement
+let preference = root.style.colorScheme
+let fadeTimer
+function isDark() {
+  return preference ? preference === 'dark' : systemDark.matches
+}
+function applyTheme() {
+  root.style.colorScheme = preference
+  const dark = isDark()
+  theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon')
+  theme.title = dark ? 'ライトモードに切り替える' : 'ダークモードに切り替える'
+  theme.setAttribute('aria-label', theme.title)
+}
+theme.addEventListener('click', () => {
+  preference = isDark() ? 'light' : 'dark'
+  try { localStorage.setItem('vpm-theme', preference) } catch {}
+  if (reducedMotion.matches) return applyTheme()
+
+  if (!document.startViewTransition) {
+    root.classList.add('theme-fade')
+    clearTimeout(fadeTimer)
+    fadeTimer = setTimeout(() => root.classList.remove('theme-fade'), 260)
+    return applyTheme()
+  }
+
+  const { left, top, width, height } = theme.getBoundingClientRect()
+  const x = left + width / 2
+  const y = top + height / 2
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  root.style.setProperty('--theme-origin', `${x}px ${y}px`)
+  root.style.setProperty('--theme-radius', `${Math.ceil(radius)}px`)
+  const transition = document.startViewTransition(applyTheme)
+  // Rapid toggles can skip an earlier transition before its first frame.
+  transition.ready.catch(error => {
+    if (error.name !== 'AbortError') console.warn(error)
+  })
+})
+systemDark.addEventListener('change', applyTheme)
+applyTheme()
+
+const url = document.querySelector('#url')
+const button = document.querySelector('#copy')
+url.addEventListener('click', () => url.select())
 let timer
-button.addEventListener('click',async()=>{
+button.addEventListener('click', async () => {
   clearTimeout(timer)
+  const label = button.querySelector('span')
+  const icon = button.querySelector('use')
   try {
     await navigator.clipboard.writeText(url.value)
-    button.textContent='コピーしました'
+    label.textContent = 'コピーしました'
+    icon.setAttribute('href', '#check')
   } catch {
     url.focus()
     url.select()
-    button.textContent='選択しました'
+    icon.setAttribute('href', '#clipboard')
+    label.textContent = '選択しました'
   }
-  timer=setTimeout(()=>button.textContent='コピー',2200)
+  timer = setTimeout(() => {
+    label.textContent = 'コピー'
+    icon.setAttribute('href', '#clipboard')
+  }, 2200)
 })
-const list=document.querySelector('#packages')
-function element(tag,text,cls){
-  const node=document.createElement(tag)
-  if(text)node.textContent=text
-  if(cls)node.className=cls
-  return node
+
+const message = document.querySelector('#status')
+const list = document.querySelector('#packages')
+const template = document.querySelector('#tool')
+function toolRow({versions}) {
+  const latest = Object.keys(versions).sort((a,b) => b.localeCompare(a, 'en', {numeric:true}))[0]
+  const pkg = versions[latest]
+  const zip = new URL(pkg.url)
+  if (zip.origin !== 'https://github.com' || !zip.pathname.startsWith('/natuki53/')) throw Error()
+  const repo = zip.href.split('/releases/')[0]
+  const row = template.content.cloneNode(true)
+  const site = pkg.name === 'com.natuki.natuavatarchecker'
+    ? 'https://natuki53.github.io/natuAvatarChecker/'
+    : null
+  const name = row.querySelector('.name')
+  name.textContent = pkg.displayName
+  if (site) {
+    const homepage = document.createElement('a')
+    homepage.href = site
+    homepage.textContent = pkg.displayName
+    name.replaceChildren(homepage)
+  }
+  row.querySelector('.package-id').textContent = pkg.name
+  row.querySelector('.version').textContent = 'v' + pkg.version
+  row.querySelector('.description').textContent = pkg.description || ''
+  row.querySelector('.guide').href = site ? site + 'guide/' : repo + '#readme'
+  row.querySelector('.releases').href = repo + '/releases/tag/v' + pkg.version
+  row.querySelector('.download').href = zip.href
+  return row
 }
-async function load(){
-  const response=await fetch('./index.json')
-  if(!response.ok)throw Error()
-  const {packages}=await response.json()
-  const cards=Object.values(packages).map(({versions})=>{
-    const latest=Object.keys(versions).sort((a,b)=>b.localeCompare(a,'en',{numeric:true}))[0]
-    const pkg=versions[latest]
-    const zip=new URL(pkg.url)
-    if(zip.origin!=='https://github.com'||!zip.pathname.startsWith('/natuki53/'))throw Error()
-    const repo=zip.href.split('/releases/')[0]
-    const card=element('article'),row=element('div','','row'),links=element('div','','links')
-    row.append(element('h3',pkg.displayName),element('span','v'+pkg.version,'version'))
-    for(const [text,href] of [['使い方',repo+'#readme'],['リリースノート',repo+'/releases/tag/v'+pkg.version],['ZIP を取得',zip.href]]){
-      const a=element('a',text)
-      a.href=href
-      links.append(a)
-    }
-    card.append(row,element('p',pkg.description),links)
-    return card
-  })
-  list.replaceChildren(...cards)
+async function load() {
+  message.textContent = '一覧を読み込んでいます…'
+  const response = await fetch('./index.json')
+  if (!response.ok) throw Error()
+  const {packages} = await response.json()
+  const rows = Object.values(packages).map(toolRow)
+  list.replaceChildren(...rows)
+  message.textContent = rows.length ? '' : '現在配布中のツールはありません。'
+  list.closest('table').hidden = !rows.length
 }
-load().catch(()=>list.replaceChildren(element('p','一覧を取得できませんでした。ページを再読み込みしてください。')))
+load().catch(() => {
+  message.textContent = '一覧を取得できませんでした。ページを再読み込みしてください。'
+})
 </script>
 </body>
 </html>
