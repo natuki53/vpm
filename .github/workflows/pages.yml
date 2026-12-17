@@ -1,0 +1,68 @@
+name: Update VPM listing
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vpm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify multiple tools and package metadata
+        shell: pwsh
+        run: ./test.ps1
+  build:
+    needs: check
+    if: github.event_name != 'pull_request' && github.repository == 'natuki53/vpm' && github.ref == 'refs/heads/main' && !github.event.repository.private && vars.VPM_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build from public release ZIPs
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./build.ps1
+      - name: Check for changes
+        id: diff
+        run: |
+          for file in index.html index.json; do
+            if ! curl -fsSL --retry 2 "https://natuki53.github.io/vpm/$file" | cmp -s "dist/$file" -; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          path: dist
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish VPM listing
+        id: deploy
+        uses: actions/deploy-pages@v5

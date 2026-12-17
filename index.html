@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>natuki53 | VPM リポジトリ</title>
+<meta name="description" content="natuki53 の Unity ツールを VCC と ALCOM に追加できます。">
+<style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#142437;--soft:#50617a;--edge:#d6dfe8;--blue:#1657c2;--tint:#edf3ff;--cta:#1657c2}
+@media(prefers-color-scheme:dark){:root{--bg:#101621;--paper:#192230;--ink:#edf4ff;--soft:#b5c4d9;--edge:#36465a;--blue:#8abfff;--tint:#203654;--cta:#215bcc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:16px/1.75 system-ui,"Yu Gothic UI",sans-serif;color:var(--ink)}
+main,header,footer{width:min(780px,90%);margin:auto}
+header,footer,.row,.links,.copy,.brand{display:flex;align-items:center;gap:12px}
+header,footer,.row{justify-content:space-between}
+header{padding:26px 0;border-bottom:1px solid var(--edge)}
+.brand{font-weight:740;letter-spacing:-.03em;font-size:21px}
+svg{width:20px;height:20px;flex:none;vertical-align:middle}
+.logo{width:34px;height:36px;color:var(--blue)}
+a{color:var(--blue);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.repo{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:5px;text-decoration:none}
+.repo:hover{text-decoration:underline}
+h1{font-size:clamp(26px,5.4vw,40px);line-height:1.35;margin:0 0 12px;letter-spacing:-.035em}
+h2{font-size:21px;margin:42px 0 16px}
+h3{font-size:21px;margin:0;overflow-wrap:anywhere}
+p{margin:0;color:var(--soft)}
+.intro{margin:52px 0 30px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--cta);color:white;padding:12px 24px;text-decoration:none;border-radius:9px;font-weight:650;margin:24px 0 0}
+.cta:hover{background:#1047a3}
+label{font-size:14px;font-weight:600}
+.copy{border:1px solid var(--edge);border-radius:9px;background:var(--paper);padding:6px 6px 6px 16px;margin:7px 0 12px}
+input{flex:1;min-width:0;font:14px ui-monospace,Consolas,monospace;color:var(--ink);padding:7px 0;border:0;background:none}
+button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border:0;background:var(--tint);color:var(--blue);border-radius:6px;cursor:pointer}
+button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+.hint,footer{color:var(--soft);font-size:14px}
+article{background:var(--paper);padding:22px 26px;border-radius:12px;border:1px solid var(--edge);margin:0 0 16px}
+article p{font-size:15px;margin:8px 0 18px}
+.version{font:600 13px/1.8 ui-monospace,Consolas,monospace;padding:1px 9px;border-radius:6px;color:var(--blue);background:var(--tint)}
+.links{gap:24px;flex-wrap:wrap;font-size:14px;font-weight:550}
+footer{border-top:1px solid var(--edge);padding:22px 0 35px;margin-top:48px}
+@media(max-width:540px){header{padding:18px 0}.intro{margin-top:34px}.cta{width:100%}.copy{display:grid;grid-template-columns:1fr;padding:10px;gap:6px}input{font-size:clamp(11px,3.15vw,14px);width:100%}article{padding:17px}h3{font-size:18px}footer{font-size:12px}.links{gap:14px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg class="logo" viewBox="0 0 36 38" fill="none" aria-hidden="true">
+<path d="M18 1 34 10 18 19 2 10Z" fill="currentColor"/>
+<path d="M2 15 16 23V37L2 29Z" fill="currentColor" opacity=".66"/>
+<path d="M20 23 34 15V29L20 37Z" fill="currentColor" opacity=".9"/>
+</svg>natuki53
+</div>
+<a class="repo" href="https://github.com/natuki53/vpm">GitHub <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<section class="intro">
+<h1>VPM リポジトリ</h1>
+<p>natuki53 の Unity ツールをまとめて管理できます。登録は一度だけ。使いたいツールはプロジェクトごとに選べます。</p>
+<a class="cta" href="vcc://vpm/addRepo?url=https%3A%2F%2Fnatuki53.github.io%2Fvpm%2Findex.json">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+VCC / ALCOM に追加</a>
+</section>
+<label for="url">手動登録用 URL</label>
+<div class="copy"><input id="url" readonly value="https://natuki53.github.io/vpm/index.json"><button id="copy" type="button" aria-live="polite">コピー</button></div>
+<p class="hint">ボタンで開けない場合は、VCC の「Settings → Packages → Add Repository」または ALCOM の「パッケージ＆テンプレート → VPMリポジトリを追加」に URL を貼り付けてください。</p>
+<h2>配布中のツール</h2>
+<div id="packages" aria-live="polite"><p>一覧を読み込んでいます…</p></div>
+<noscript><a href="index.json">パッケージ一覧を開く</a></noscript>
+</main>
+<footer><span>natuki53 · VPM</span><a href="index.json">index.json</a></footer>
+<script>
+const url=document.querySelector('#url'),button=document.querySelector('#copy')
+url.addEventListener('click',()=>url.select())
+let timer
+button.addEventListener('click',async()=>{
+  clearTimeout(timer)
+  try {
+    await navigator.clipboard.writeText(url.value)
+    button.textContent='コピーしました'
+  } catch {
+    url.focus()
+    url.select()
+    button.textContent='選択しました'
+  }
+  timer=setTimeout(()=>button.textContent='コピー',2200)
+})
+const list=document.querySelector('#packages')
+function element(tag,text,cls){
+  const node=document.createElement(tag)
+  if(text)node.textContent=text
+  if(cls)node.className=cls
+  return node
+}
+async function load(){
+  const response=await fetch('./index.json')
+  if(!response.ok)throw Error()
+  const {packages}=await response.json()
+  const cards=Object.values(packages).map(({versions})=>{
+    const latest=Object.keys(versions).sort((a,b)=>b.localeCompare(a,'en',{numeric:true}))[0]
+    const pkg=versions[latest]
+    const zip=new URL(pkg.url)
+    if(zip.origin!=='https://github.com'||!zip.pathname.startsWith('/natuki53/'))throw Error()
+    const repo=zip.href.split('/releases/')[0]
+    const card=element('article'),row=element('div','','row'),links=element('div','','links')
+    row.append(element('h3',pkg.displayName),element('span','v'+pkg.version,'version'))
+    for(const [text,href] of [['使い方',repo+'#readme'],['リリースノート',repo+'/releases/tag/v'+pkg.version],['ZIP を取得',zip.href]]){
+      const a=element('a',text)
+      a.href=href
+      links.append(a)
+    }
+    card.append(row,element('p',pkg.description),links)
+    return card
+  })
+  list.replaceChildren(...cards)
+}
+load().catch(()=>list.replaceChildren(element('p','一覧を取得できませんでした。ページを再読み込みしてください。')))
+</script>
+</body>
+</html>
