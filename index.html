@@ -336,7 +336,8 @@ function toolRow({versions}) {
 }
 async function load() {
   message.textContent = '一覧を読み込んでいます…'
-  const response = await fetch('./index.json')
+  // ページと一覧が別々にキャッシュされても、公開直後の追加を取りこぼさない。
+  const response = await fetch('./index.json', {cache: 'no-cache'})
   if (!response.ok) throw Error()
   const {packages} = await response.json()
   const rows = Object.values(packages).map(toolRow)
